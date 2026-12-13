@@ -166,7 +166,9 @@ export default function App() {
                   value={tempConfig.baseUrl}
                   onChange={(e) => setTempConfig({ ...tempConfig, baseUrl: e.target.value })}
                 />
-                <p className="text-xs text-gray-500 mt-1">Example: http://localhost:1234/v1</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  Example: http://localhost:1234/v1. Use localhost if LM Studio runs on this Mac.
+                </p>
               </div>
 
               <div>

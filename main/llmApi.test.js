@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import axios from 'axios';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import test from 'node:test';
@@ -64,5 +65,22 @@ test('includes the API HTTP status and message in request errors', async (t) => 
   await assert.rejects(
     postChatCompletion(`http://127.0.0.1:${address.port}/v1`, {}),
     /API returned HTTP 404: Unknown endpoint/
+  );
+});
+
+test('explains how to resolve an unreachable LM Studio host', async (t) => {
+  const originalPost = axios.post;
+  axios.post = async () => {
+    throw {
+      isAxiosError: true,
+      code: 'ENETUNREACH',
+      message: 'connect ENETUNREACH'
+    };
+  };
+  t.after(() => { axios.post = originalPost; });
+
+  await assert.rejects(
+    postChatCompletion('http://192.0.2.10:1234/v1', {}),
+    /No network route to 192\.0\.2\.10:1234.*http:\/\/127\.0\.0\.1:1234\/v1.*reachable LAN address/
   );
 });

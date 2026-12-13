@@ -40,6 +40,8 @@ Open the settings with the gear button and enter:
 
 The app sends requests to `<API Base URL>/chat/completions` from Electron's main process, so browser CORS settings are not required. It sends the current prompt and any attached screenshot; it does not send earlier chat messages as conversation history. Messages and settings are kept in memory and are not saved after the app closes.
 
+If LM Studio runs on the same Mac, use `http://127.0.0.1:1234/v1`. If it runs on another computer, use that computer's LAN address instead of `localhost`, and enable network access in LM Studio. An `ENETUNREACH` error means macOS has no route to the configured host; it is not a CORS error.
+
 ## Screenshots and privacy
 
 The screenshot is captured locally when you press the camera button. It is previewed in the composer and is sent only when you submit the prompt. The request goes to the API endpoint configured in the app; the app does not provide its own hosted AI service.

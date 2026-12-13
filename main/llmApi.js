@@ -32,6 +32,15 @@ export async function postChatCompletion(baseUrl, request) {
     if (!axios.isAxiosError(error)) throw error;
 
     if (!error.response) {
+      if (error.code === 'ENETUNREACH') {
+        const host = new URL(endpoint).host;
+        throw new Error(
+          `No network route to ${host}. If LM Studio is running on this Mac, use ` +
+          '`http://127.0.0.1:1234/v1`. If it is on another computer, use that computer\'s ' +
+          'reachable LAN address and enable network access in LM Studio.'
+        );
+      }
+
       const code = error.code ? ` (${error.code})` : '';
       throw new Error(`Could not reach ${endpoint}: ${error.message}${code}`);
     }

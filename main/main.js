@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
+import { app, BrowserWindow, ipcMain, nativeImage } from 'electron';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import screenshot from 'screenshot-desktop';
@@ -64,7 +64,12 @@ ipcMain.handle('capture-screen', async () => {
 
 app.whenReady().then(() => {
   if (process.platform === 'darwin' && !app.isPackaged) {
-    app.dock.setIcon(path.join(app.getAppPath(), 'build', 'icon.icns'));
+    const iconPath = path.join(__dirname, '..', 'build', 'icon.icns');
+    const icon = nativeImage.createFromPath(iconPath);
+    if (icon.isEmpty()) {
+      throw new Error(`Could not load the macOS development app icon: ${iconPath}`);
+    }
+    app.dock.setIcon(icon);
   }
 
   createWindow();
