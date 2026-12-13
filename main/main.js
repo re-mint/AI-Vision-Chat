@@ -64,7 +64,7 @@ ipcMain.handle('capture-screen', async () => {
 
 app.whenReady().then(() => {
   if (process.platform === 'darwin' && !app.isPackaged) {
-    const iconPath = path.join(__dirname, '..', 'build', 'icon.icns');
+    const iconPath = path.join(__dirname, '..', 'assets', 'app-icon.png');
     const icon = nativeImage.createFromPath(iconPath);
     if (icon.isEmpty()) {
       throw new Error(`Could not load the macOS development app icon: ${iconPath}`);
