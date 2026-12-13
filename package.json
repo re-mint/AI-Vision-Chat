@@ -1,0 +1,59 @@
+{
+  "name": "electron-ai-chat",
+  "version": "1.0.0",
+  "description": "Desktop AI vision chat with screen capture.",
+  "main": "main/main.js",
+  "type": "module",
+  "scripts": {
+    "dev:frontend": "vite",
+    "dev:electron": "electron .",
+    "start": "concurrently \"yarn dev:frontend\" \"wait-on http://localhost:5173 && yarn dev:electron\"",
+    "build": "vite build",
+    "dist:mac": "yarn build && electron-builder --mac --x64 --arm64"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "autoprefixer": "^10.7.1",
+    "concurrently": "^8.0.0",
+    "electron": "46.0.0-beta.3",
+    "electron-builder": "26.18.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.0.0",
+    "wait-on": "^7.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "lucide-react": "^0.300.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "screenshot-desktop": "^1.12.0",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "com.electron-ai-chat.app",
+    "productName": "AI Vision Chat",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    }
+  }
+}
