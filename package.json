@@ -9,6 +9,7 @@
     "dev:electron": "electron .",
     "start": "concurrently \"yarn dev:frontend\" \"wait-on http://localhost:5173 && yarn dev:electron\"",
     "build": "vite build",
+    "test": "node --test",
     "dist:mac": "yarn build && electron-builder --mac --x64 --arm64"
   },
   "devDependencies": {

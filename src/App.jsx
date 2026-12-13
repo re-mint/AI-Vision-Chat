@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import { Camera, Send, X, Settings, Save, MessageSquare } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -62,8 +61,7 @@ export default function App() {
           ]
         : input;
 
-      // We use config.baseUrl and config.modelName here!
-      const response = await axios.post(`${config.baseUrl}/chat/completions`, {
+      const response = await window.electronAPI.chatCompletion(config.baseUrl, {
         model: config.modelName,
         messages: [{
           role: "user",
@@ -71,12 +69,16 @@ export default function App() {
         }],
       });
 
-      // Note: LM Studio/OpenAI format uses response.data.choices[0].message.content
-      const aiText = response.data.choices[0].message.content;
+      const aiText = response?.choices?.[0]?.message?.content;
+      if (typeof aiText !== 'string') {
+        throw new Error('The API response did not include assistant text.');
+      }
+
       setMessages(prev => [...prev, { role: 'assistant', text: aiText }]);
     } catch (err) {
       console.error("API Error:", err);
-      setMessages(prev => [...prev, { role: 'assistant', text: "Error: Could not connect to LM Studio. Check your URL and Model Name." }]);
+      const errorMessage = err instanceof Error ? err.message : String(err);
+      setMessages(prev => [...prev, { role: 'assistant', text: `Error: ${errorMessage}` }]);
     } finally {
       setLoading(false);
     }

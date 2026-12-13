@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import screenshot from 'screenshot-desktop';
 import { desktopCapturer } from 'electron';
 import sharp from 'sharp'; // This is the key to preventing truncation
+import { postChatCompletion } from './llmApi.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,8 +20,6 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
-      // ADD THIS LINE BELOW:
-      webSecurity: false,
     },
   };
 
@@ -38,6 +37,10 @@ function createWindow() {
     console.error('Failed to load app window:', error);
   });
 }
+
+ipcMain.handle('chat-completion', (_event, baseUrl, request) => {
+  return postChatCompletion(baseUrl, request);
+});
 
 // Handle the screenshot request from the UI
 ipcMain.handle('capture-screen', async () => {
@@ -59,7 +62,13 @@ ipcMain.handle('capture-screen', async () => {
   }
 });
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  if (process.platform === 'darwin' && !app.isPackaged) {
+    app.dock.setIcon(path.join(app.getAppPath(), 'build', 'icon.icns'));
+  }
+
+  createWindow();
+});
 
 app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();

@@ -38,7 +38,7 @@ Open the settings with the gear button and enter:
 - **API Base URL** — for example, `http://localhost:1234/v1` for LM Studio.
 - **Model Name** — the exact model identifier provided by your API server.
 
-The app sends requests to `<API Base URL>/chat/completions`. It sends the current prompt and any attached screenshot; it does not send earlier chat messages as conversation history. Messages and settings are kept in memory and are not saved after the app closes.
+The app sends requests to `<API Base URL>/chat/completions` from Electron's main process, so browser CORS settings are not required. It sends the current prompt and any attached screenshot; it does not send earlier chat messages as conversation history. Messages and settings are kept in memory and are not saved after the app closes.
 
 ## Screenshots and privacy
 
